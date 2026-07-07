@@ -1,0 +1,227 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+.kavach-login-wrapper {
+  display: flex;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  background: #1B1F1C;
+}
+
+/* LEFT PANEL - BRAND IDENTITY */
+.kavach-brand-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+  background: #1B1F1C;
+  position: relative;
+  overflow: hidden;
+  color: #EDEAE0;
+}
+
+.kavach-brand-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, transparent 0, transparent 40px, rgba(201, 162, 39, 0.05) 41px, rgba(201, 162, 39, 0.05) 42px),
+    repeating-radial-gradient(circle at 80% 70%, transparent 0, transparent 60px, rgba(201, 162, 39, 0.04) 61px, rgba(201, 162, 39, 0.04) 62px);
+  pointer-events: none;
+}
+
+.kavach-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #C9A227;
+  margin-bottom: 24px;
+  z-index: 1;
+}
+
+.kavach-wordmark {
+  font-family: 'Oswald', sans-serif;
+  font-size: 72px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin: 0;
+  z-index: 1;
+  line-height: 1;
+}
+
+.kavach-tagline {
+  font-size: 16px;
+  color: #8A8F86;
+  margin-top: 20px;
+  max-width: 340px;
+  line-height: 1.6;
+  z-index: 1;
+}
+
+.kavach-divider-line {
+  width: 48px;
+  height: 3px;
+  background: #C9A227;
+  margin: 28px 0;
+  z-index: 1;
+}
+
+/* RIGHT PANEL - LOGIN FORM */
+.kavach-form-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F1EDE3;
+  padding: 40px;
+}
+
+.kavach-form-box {
+  width: 100%;
+  max-width: 380px;
+}
+
+.kavach-form-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: #1B1F1C;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.kavach-form-subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #8A8F86;
+  letter-spacing: 1px;
+  margin-bottom: 36px;
+}
+
+.kavach-field {
+  margin-bottom: 24px;
+}
+
+.kavach-label {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #6B6F65;
+  margin-bottom: 8px;
+}
+
+.kavach-input {
+  width: 100%;
+  padding: 10px 2px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  border: none;
+  border-bottom: 2px solid #C9C4B4;
+  background: transparent;
+  color: #1B1F1C;
+  outline: none;
+  transition: border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+.kavach-input:focus {
+  border-bottom-color: #C9A227;
+}
+
+.kavach-submit-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: #1B1F1C;
+  color: #EDEAE0;
+  border: none;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.kavach-submit-btn:hover:not(:disabled) {
+  background: #C9A227;
+  color: #1B1F1C;
+}
+
+.kavach-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* STATUS LINE - the signature element */
+.kavach-status-line {
+  margin-top: 18px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8A8F86;
+}
+
+.kavach-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8A8F86;
+  transition: background 0.3s ease;
+}
+
+.kavach-status-dot.verifying {
+  background: #C9A227;
+  animation: pulse 1s infinite;
+}
+
+.kavach-status-dot.denied {
+  background: #B5453D;
+}
+
+.kavach-status-dot.cleared {
+  background: #5B8C5A;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.kavach-footer-link {
+  margin-top: 28px;
+  font-size: 14px;
+  color: #6B6F65;
+}
+
+.kavach-footer-link a {
+  color: #1B1F1C;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid #C9A227;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 800px) {
+  .kavach-login-wrapper {
+    flex-direction: column;
+  }
+  .kavach-brand-panel {
+    padding: 40px 30px;
+    min-height: 220px;
+    justify-content: flex-end;
+  }
+  .kavach-wordmark {
+    font-size: 48px;
+  }
+  .kavach-form-panel {
+    padding: 30px;
+  }
+}
